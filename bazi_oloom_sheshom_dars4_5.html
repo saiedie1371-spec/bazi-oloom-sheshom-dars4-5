@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ماموریت زمین‌شناسان کوچک | علوم ششم</title>
+<style>
+:root{--navy:#172554;--blue:#2563eb;--sky:#dbeafe;--pink:#fce7f3;--gold:#fbbf24;--ink:#172033;--muted:#64748b;--green:#15803d}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,Arial,sans-serif;background:linear-gradient(135deg,#dbeafe,#fce7f3 55%,#fef3c7);color:var(--ink);min-height:100vh}
+.wrap{max-width:920px;margin:auto;padding:18px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:#ffffffd9;border:1px solid #fff;border-radius:20px;padding:13px 18px;box-shadow:0 8px 25px #1e3a8a18}
+.brand{font-weight:900;color:var(--navy);font-size:1.05rem}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.pill{background:#eff6ff;border:1px solid #bfdbfe;border-radius:999px;padding:8px 13px;font-weight:bold}
+.credit{text-align:center;color:#475569;font-size:.82rem;margin:10px 0 15px}
+.screen{display:none;background:#ffffffed;border:1px solid white;border-radius:26px;padding:clamp(18px,4vw,34px);box-shadow:0 15px 40px #1e3a8a20;min-height:470px}
+.screen.active{display:block;animation:pop .35s ease}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hero{text-align:center;padding:22px 8px}
+.emoji{font-size:4rem;line-height:1.4}
+h1{font-size:clamp(1.7rem,5vw,2.7rem);color:var(--navy);margin:8px 0}
+h2{color:var(--navy);margin-top:0}
+.subtitle{color:var(--muted);line-height:2}
+input{width:min(100%,390px);padding:14px;border:2px solid #bfdbfe;border-radius:13px;font:inherit;margin:12px 0;text-align:center}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:12px 18px;font-weight:bold;transition:.18s}
+button:hover{transform:translateY(-2px);filter:brightness(1.03)}
+.primary{background:var(--blue);color:white;box-shadow:0 5px 0 #1d4ed8}
+.secondary{background:#e2e8f0;color:#1e293b}
+.option{display:block;width:100%;text-align:right;background:#f8fafc;border:2px solid #e2e8f0;margin:10px 0;padding:14px 16px;line-height:1.8}
+.option:hover{border-color:#60a5fa;background:#eff6ff}
+.option:disabled{cursor:default;transform:none}
+.option.correct{border-color:#22c55e;background:#dcfce7;color:#14532d}
+.option.wrong{border-color:#fb7185;background:#ffe4e6;color:#9f1239}
+.progress{height:11px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin:16px 0 22px}
+.bar{height:100%;width:0;background:linear-gradient(90deg,#2563eb,#ec4899);transition:width .3s}
+.question{font-size:1.15rem;line-height:2;font-weight:800;margin:18px 0}
+.feedback{display:none;padding:14px;border-radius:14px;line-height:1.9;margin-top:14px;font-weight:bold}
+.feedback.show{display:block}
+.feedback.good{background:#dcfce7;color:#166534}
+.feedback.bad{background:#fff1f2;color:#9f1239}
+.actions{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:22px}
+.stage-tag{display:inline-block;background:#fce7f3;color:#9d174d;padding:7px 12px;border-radius:99px;font-weight:bold}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:20px 0}
+.tile{background:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;padding:15px;line-height:1.9}
+.stars{font-size:1.5rem;letter-spacing:3px;color:#d97706}
+.bigscore{font-size:2.4rem;font-weight:900;color:#1d4ed8}
+.small{font-size:.88rem;color:var(--muted);line-height:1.9}
+footer{text-align:center;padding:15px;color:#475569;font-size:.85rem}
+@media(max-width:520px){.wrap{padding:10px}.screen{min-height:520px}.actions button{flex:1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div class="brand">🌍 مأموریت زمین‌شناسان کوچک</div>
+ <div class="stats"><div class="pill">⭐ ستاره‌ها: <span id="starCount">۰</span></div><div class="pill">🎯 امتیاز: <span id="score">۰</span></div></div>
+</header>
+<div class="credit">طراح و آموزگار: فرزانه سعیدی نسب</div>
+
+<section class="screen active" id="s0">
+ <div class="hero">
+  <div class="emoji">🌋🪨🌎</div>
+  <h1>ماموریت نجات سیاره زمین</h1>
+  <p class="subtitle">یک بازی علمی و هیجان‌انگیز برای دانش‌آموزان پایه ششم<br>علوم تجربی ـ درس ۴ «سفر به اعماق زمین» و درس ۵ «زمین پویا»</p>
+  <input id="player" maxlength="24" placeholder="نام قهرمان کوچک را بنویس..." aria-label="نام دانش‌آموز">
+  <p><button class="primary" onclick="startGame()">🚀 شروع ماموریت</button></p>
+  <p class="small">در هر مرحله به پرسش‌ها پاسخ بده. هر پاسخ درست یک ستاره طلایی و امتیاز برایت دارد!</p>
+ </div>
+</section>
+
+<section class="screen" id="s1">
+ <span class="stage-tag">مرحله ۱ از ۴ | سفر به اعماق زمین</span>
+ <h2>🧭 ایستگاه شناخت لایه‌های زمین</h2>
+ <p class="small">برای ورود به اعماق زمین، باید ساختمان درونی آن را بشناسی.</p>
+ <div class="progress"><div class="bar" id="bar1"></div></div>
+ <div id="quiz1"></div>
+ <div class="actions"><button class="secondary" onclick="go(0)">بازگشت</button><button class="primary" id="next1" onclick="nextStage(1)" disabled>رفتن به مرحله بعد ←</button></div>
+</section>
+
+<section class="screen" id="s2">
+ <span class="stage-tag">مرحله ۲ از ۴ | سنگ‌ها و مواد درونی زمین</span>
+ <h2>🪨 ایستگاه سنگ‌شناسی</h2>
+ <p class="small">دانشمندان از سنگ‌ها و ویژگی‌های آن‌ها برای شناخت زمین کمک می‌گیرند.</p>
+ <div class="progress"><div class="bar" id="bar2"></div></div>
+ <div id="quiz2"></div>
+ <div class="actions"><button class="secondary" onclick="go(1)">مرحله قبل</button><button class="primary" id="next2" onclick="nextStage(2)" disabled>رفتن به مرحله بعد ←</button></div>
+</section>
+
+<section class="screen" id="s3">
+ <span class="stage-tag">مرحله ۳ از ۴ | آتشفشان‌ها</span>
+ <h2>🌋 ایستگاه آتشفشان</h2>
+ <p class="small">آماده‌ای راز فوران آتشفشان‌ها را کشف کنی؟</p>
+ <div class="progress"><div class="bar" id="bar3"></div></div>
+ <div id="quiz3"></div>
+ <div class="actions"><button class="secondary" onclick="go(2)">مرحله قبل</button><button class="primary" id="next3" onclick="nextStage(3)" disabled>رفتن به مرحله بعد ←</button></div>
+</section>
+
+<section class="screen" id="s4">
+ <span class="stage-tag">مرحله ۴ از ۴ | زمین‌لرزه و ایمنی</span>
+ <h2>⚡ ایستگاه زمین‌لرزه</h2>
+ <p class="small">آخرین مرحله! با دانایی و رفتار درست، از خود و دیگران محافظت کن.</p>
+ <div class="progress"><div class="bar" id="bar4"></div></div>
+ <div id="quiz4"></div>
+ <div class="actions"><button class="secondary" onclick="go(3)">مرحله قبل</button><button class="primary" id="finish" onclick="finishGame()" disabled>🏆 دریافت نشان قهرمان</button></div>
+</section>
+
+<section class="screen" id="s5">
+ <div class="hero">
+  <div class="emoji">🏆🌟🎉</div>
+  <h1>تبریک قهرمان زمین!</h1>
+  <p id="finalName" class="subtitle"></p>
+  <div class="bigscore"><span id="finalScore">۰</span> امتیاز</div>
+  <div class="stars" id="finalStars"></div>
+  <h2 id="rank"></h2>
+  <p id="finalMessage" class="subtitle"></p>
+  <div class="grid">
+   <div class="tile">📘 درس ۴<br><b>سفر به اعماق زمین</b></div>
+   <div class="tile">🌍 درس ۵<br><b>زمین پویا</b></div>
+  </div>
+  <button class="primary" onclick="restart()">🔄 بازی دوباره</button>
+ </div>
+</section>
+<footer>طراح و آموزگار: فرزانه سعیدی نسب | کلاس ششم الف 🌸</footer>
+</div>
+
+<script>
+const data = {
+1:[
+ {q:"کدام بخش زمین در زیر پوسته قرار دارد؟",a:["هسته","گوشته","جو","اقیانوس"],c:1,e:"گوشته زیر پوسته قرار گرفته و ضخیم‌ترین لایه زمین است."},
+ {q:"ضخامت کدام لایه زمین از بقیه بیشتر است؟",a:["پوسته","گوشته","هسته داخلی","هسته خارجی"],c:1,e:"گوشته ضخیم‌ترین بخش ساختمان درونی زمین است."},
+ {q:"کدام ویژگی درباره هسته داخلی زمین درست است؟",a:["مایع است","از سنگ‌ریزه تشکیل شده","جامد است","بیرون از پوسته قرار دارد"],c:2,e:"هسته داخلی با وجود دمای بسیار زیاد، به دلیل فشار بسیار زیاد حالت جامد دارد."},
+ {q:"دانشمندان برای شناخت قسمت‌های درونی زمین از کدام امواج کمک می‌گیرند؟",a:["امواج صوتی در هوا","امواج لرزه‌ای","امواج نور خورشید","امواج رادیویی"],c:1,e:"سرعت و مسیر حرکت امواج لرزه‌ای به شناخت درون زمین کمک می‌کند."}
+],
+2:[
+ {q:"کدام گزینه سه گروه اصلی سنگ‌ها را نام می‌برد؟",a:["سخت، نرم، شفاف","آذرین، رسوبی، دگرگونی","فلزی، چوبی، آهکی","آتشفشانی، دریایی، خاکی"],c:1,e:"سنگ‌ها از نظر چگونگی تشکیل به سه گروه آذرین، رسوبی و دگرگونی تقسیم می‌شوند."},
+ {q:"سنگ‌های آذرین چگونه تشکیل می‌شوند؟",a:["از سرد شدن مواد مذاب","از ته‌نشین شدن بقایا","از فشرده شدن خاک","از تبخیر آب دریا"],c:0,e:"با سرد شدن و سخت شدن مواد مذاب، سنگ آذرین تشکیل می‌شود."},
+ {q:"سنگ‌های رسوبی بیشتر چگونه به وجود می‌آیند؟",a:["از سرد شدن گدازه","از ته‌نشین و فشرده شدن رسوبات","از ذوب شدن فلزات","از وزش باد به تنهایی"],c:1,e:"رسوبات در طول زمان روی هم جمع و فشرده می‌شوند و سنگ رسوبی می‌سازند."},
+ {q:"سنگ دگرگونی بر اثر چه عواملی به وجود می‌آید؟",a:["سرما و باران","نور و باد","گرما و فشار","تبخیر و انجماد آب"],c:2,e:"گرما و فشار زیاد می‌توانند سنگ‌های قبلی را دگرگون کنند."}
+],
+3:[
+ {q:"مواد مذاب درون زمین را چه می‌نامند؟",a:["گدازه","ماگما","رسوب","خاکستر"],c:1,e:"مواد مذاب درون زمین ماگما نام دارد."},
+ {q:"وقتی مواد مذاب از دهانه آتشفشان به سطح زمین می‌رسند، چه نام دارند؟",a:["ماگما","گدازه","سنگ رسوبی","بخار آب"],c:1,e:"ماگما پس از خروج از زمین گدازه نامیده می‌شود."},
+ {q:"کدام مورد می‌تواند از مواد خارج‌شده از آتشفشان باشد؟",a:["گدازه و خاکستر","فقط آب شیرین","فقط ماسه ساحل","برف و یخ"],c:0,e:"در فوران آتشفشان ممکن است گدازه، خاکستر و گازها خارج شوند."},
+ {q:"یکی از فایده‌های فعالیت آتشفشان‌ها چیست؟",a:["همیشه هوا را سرد می‌کنند","تشکیل بعضی خاک‌های حاصلخیز و مواد معدنی","از بین بردن همه کوه‌ها","جلوگیری از بارندگی"],c:1,e:"مواد آتشفشانی در گذر زمان می‌توانند خاک‌های حاصلخیز و منابع معدنی ایجاد کنند."}
+],
+4:[
+ {q:"بیشتر زمین‌لرزه‌ها در اثر چه چیزی رخ می‌دهند؟",a:["حرکت ناگهانی سنگ‌ها در امتداد گسل‌ها","بارش باران","وزش باد","تغییر فصل‌ها"],c:0,e:"آزاد شدن ناگهانی انرژی در سنگ‌های پوسته، معمولاً در امتداد گسل‌ها، زمین‌لرزه ایجاد می‌کند."},
+ {q:"محل آغاز زمین‌لرزه در درون زمین چه نام دارد؟",a:["مرکز سطحی","کانون زمین‌لرزه","دهانه آتشفشان","هسته"],c:1,e:"کانون زمین‌لرزه نقطه‌ای درون زمین است که شکستگی و آزاد شدن انرژی از آن آغاز می‌شود."},
+ {q:"هنگام زمین‌لرزه و در فضای داخل ساختمان، کدام کار مناسب‌تر است؟",a:["استفاده از آسانسور","ایستادن کنار پنجره","پناه گرفتن زیر میز محکم و محافظت از سر","دویدن به سمت پله‌ها هنگام لرزش"],c:2,e:"زیر میز محکم پناه بگیر، سر و گردنت را محافظت کن و از پنجره‌ها دور بمان."},
+ {q:"گسل چیست؟",a:["رودخانه زیرزمینی","شکستگی در سنگ‌های پوسته زمین که دو سوی آن جابه‌جا شده‌اند","نوعی ابر","لایه‌ای از جو"],c:1,e:"گسل شکستگی‌ای در پوسته زمین است که در امتداد آن، قطعات سنگی نسبت به هم حرکت کرده‌اند."}
+]
+};
+const fa=n=>String(n).replace(/[0-9]/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
+let stars=0,score=0,player="",done={1:false,2:false,3:false,4:false},answers={1:[],2:[],3:[],4:[]};
+function go(n){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));document.getElementById('s'+n).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+function startGame(){player=document.getElementById('player').value.trim()||"قهرمان کوچک";[1,2,3,4].forEach(renderStage);go(1);}
+function renderStage(stage){
+ const host=document.getElementById('quiz'+stage);host.innerHTML="";
+ data[stage].forEach((item,i)=>{
+  const box=document.createElement('div');box.className='tile';box.style.marginBottom='14px';
+  const q=document.createElement('div');q.className='question';q.textContent=fa(i+1)+'. '+item.q;box.appendChild(q);
+  const opts=document.createElement('div');
+  item.a.forEach((opt,j)=>{
+   const b=document.createElement('button');b.className='option';b.textContent='○  '+opt;b.onclick=()=>answer(stage,i,j,b,opts,fb,item);opts.appendChild(b);
+  });
+  box.appendChild(opts);
+  const fb=document.createElement('div');fb.className='feedback';fb.id=`fb${stage}_${i}`;box.appendChild(fb);
+  host.appendChild(box);
+ });
+ updateProgress(stage);
+}
+function answer(stage,i,choice,button,opts,fb,item){
+ if(answers[stage][i]!==undefined)return;
+ const correct=choice===item.c;
+ answers[stage][i]=choice;
+ [...opts.children].forEach((b,j)=>{b.disabled=true;if(j===item.c)b.classList.add('correct');});
+ if(correct){stars++;score+=10;fb.className='feedback show good';fb.innerHTML='🌟 آفرین! پاسخ درست بود؛ یک ستاره طلایی گرفتی!<br>'+item.e;}
+ else{button.classList.add('wrong');fb.className='feedback show bad';fb.innerHTML='💪 تلاش خوبی بود! پاسخ درست: «'+item.a[item.c]+'»<br>'+item.e;}
+ document.getElementById('starCount').textContent=fa(stars);document.getElementById('score').textContent=fa(score);
+ updateProgress(stage);
+ if(answers[stage].filter(x=>x!==undefined).length===data[stage].length){
+  if(stage<4)document.getElementById('next'+stage).disabled=false;
+  else document.getElementById('finish').disabled=false;
+ }
+}
+function updateProgress(stage){
+ const count=answers[stage].filter(x=>x!==undefined).length;
+ document.getElementById('bar'+stage).style.width=(count/data[stage].length*100)+'%';
+}
+function nextStage(stage){go(stage+1);}
+function finishGame(){
+ document.getElementById('finalName').textContent='آفرین '+player+'! تو با پشتکار، مأموریت علمی را به پایان رساندی.';
+ document.getElementById('finalScore').textContent=fa(score);
+ document.getElementById('finalStars').textContent='⭐'.repeat(stars);
+ let rank=score>=150?'دانشمند ممتاز زمین‌شناسی 🥇':score>=110?'پژوهشگر توانمند 🥈':'زمین‌شناس پرتلاش 🥉';
+ document.getElementById('rank').textContent=rank;
+ document.getElementById('finalMessage').textContent=`از ۱۶ پرسش، ${fa(stars)} پاسخ درست داشتی. همیشه کنجکاو بمان و با پرسیدن، کشف کن!`;
+ go(5);
+}
+function restart(){stars=0;score=0;done={1:false,2:false,3:false,4:false};answers={1:[],2:[],3:[],4:[]};document.getElementById('starCount').textContent='۰';document.getElementById('score').textContent='۰';document.getElementById('player').value='';[1,2,3,4].forEach(s=>{document.getElementById('next'+s)?.setAttribute('disabled','');document.getElementById('finish')?.setAttribute('disabled','');});go(0);}
+</script>
+</body>
+</html>
